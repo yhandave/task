@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useState } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { Task2Button } from "@/components/task2-button";
@@ -20,21 +20,27 @@ export default function HomeScreen() {
         />
       }
     >
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">
-          {showShape ? "Tap to Hide Shape" : "Tap to Show Shape"}
-        </ThemedText>
+      <ThemedView style={styles.container}>
+        {}
+        <View style={styles.textSection}>
+          <ThemedText type="title">Shape Preview</ThemedText>
+          <ThemedText style={styles.subtitle}>
+            {showShape ? "Tap the button to hide the shape." : "Tap the button to show the shape."}
+          </ThemedText>
+        </View>
 
+        
         <Task2Button
-          title={showShape ? "Hide Shape" : "Tap Me!"}
+          title={showShape ? "Hide Shape" : "Show Shape"}
           onPress={() => setShowShape(!showShape)}
           variant="primary"
         />
 
+        
         {showShape && (
-          <ThemedView style={styles.shapeContainer}>
-            <ThemedView style={styles.square} />
-          </ThemedView>
+          <View style={styles.shapeWrapper}>
+            <View style={styles.square} />
+          </View>
         )}
       </ThemedView>
     </ParallaxScrollView>
@@ -42,59 +48,36 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  stepContainer: {
-    gap: 8,
+  container: {
+    padding: 24,
+    gap: 16,
+  },
+  textSection: {
     marginBottom: 8,
   },
-  shapeContainer: {
+  subtitle: {
+    fontSize: 16,
+    opacity: 0.6,
+  },
+  shapeWrapper: {
+    marginTop: 30,
+    height: 150,
+    backgroundColor: "rgba(120, 120, 120, 0.05)",
+    borderRadius: 16,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 20,
-    padding: 20,
-  },
-  circle: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: "#ff6b6b",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    borderWidth: 1,
+    borderColor: "rgba(120, 120, 120, 0.1)",
   },
   square: {
-    width: 60,
-    height: 60,
+    width: 80,
+    height: 80,
     backgroundColor: "#4ecdc4",
+    borderRadius: 8,
     shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
-  },
-  triangle: {
-    width: 0,
-    height: 0,
-    borderLeftWidth: 30,
-    borderRightWidth: 30,
-    borderBottomWidth: 52,
-    borderLeftColor: "transparent",
-    borderRightColor: "transparent",
-    borderBottomColor: "#45b7d1",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
     elevation: 5,
   },
   reactLogo: {
